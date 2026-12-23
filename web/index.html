@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini Wallet</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><p class="eyebrow">BANK OF KIGALI · INTERNSHIP EXERCISE</p>
+      <h1>Mini Wallet</h1><p>View balances. Send money in Rwandan francs.</p></header>
+    <div class="layout">
+      <section aria-labelledby="balances-title">
+        <div class="section-heading"><h2 id="balances-title">Account balances</h2>
+          <button id="refresh" type="button">Refresh</button></div>
+        <p id="balance-status" role="status">Loading accounts…</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Account holder</th><th scope="col">Account number</th><th scope="col">Balance (RWF)</th></tr></thead>
+          <tbody id="balances"></tbody>
+        </table></div>
+      </section>
+      <section aria-labelledby="transfer-title">
+        <h2 id="transfer-title">Send money</h2>
+        <form id="transfer-form">
+          <label for="sender">From account</label><select id="sender" required disabled></select>
+          <label for="receiver">To account</label><select id="receiver" required disabled></select>
+          <label for="amount">Amount (RWF)</label>
+          <input id="amount" type="number" min="1" max="9007199254740991" step="1" required inputmode="numeric" placeholder="e.g. 20000" aria-describedby="fee-note">
+          <p id="fee-note">Transfers up to 10,000 RWF are free. Above that, the sender pays a 1% fee rounded down.</p>
+          <p id="fee-preview">Fee: 0 RWF</p>
+          <button id="send" type="submit" disabled>Send money</button>
+          <p id="message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+    <footer>Demo wallet · Balances reset when the server restarts.</footer>
+  </main>
+</body>
+</html>
