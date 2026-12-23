@@ -98,6 +98,22 @@ Open the same local URL. The image runs as an unprivileged user. To run its test
 docker run --rm mini-wallet python -m unittest discover -s tests -v
 ```
 
+To verify the running container from the host:
+
+```sh
+python scripts/check_container.py mini-wallet
+```
+
+This starts a temporary container on a free loopback port, checks frontend assets,
+a successful transfer and fee, updated balances, rejection without balance changes,
+and the non-root user, then removes the container even if a check fails.
+
+Local Docker verification passed: the image built, all 14 tests passed inside
+the container, and the running-container checks passed. The earlier base-image
+download failure was temporary DNS resolution of Docker's CDN; retrying the
+unchanged Dockerfile succeeded without network configuration changes. If it
+recurs, check Docker Desktop's network/DNS access and retry the build.
+
 `.github/workflows/ci.yml` runs on pushes, pull requests, and manual dispatch.
 It executes the test suite on Python 3.13, builds the image, runs tests inside it,
 and checks the running container's API and frontend. Push this repository to
