@@ -1,4 +1,5 @@
 import json
+from concurrent.futures import ThreadPoolExecutor
 from threading import Thread
 import unittest
 from urllib.error import HTTPError
@@ -59,3 +60,22 @@ class APITests(unittest.TestCase):
                 self.assertEqual(self.request("/transfers", body)[0], 400)
         self.assertEqual(self.request("/transfers", b"{}", "text/plain")[0], 415)
         self.assertEqual(self.request("/missing", b"{}")[0], 404)
+
+    def test_concurrent_transfers_cannot_overspend(self):
+        def transfer(identifier):
+            body = json.dumps(dict(id=identifier, from_account="1000123401",
+                                   to_account="1000123402", amount=150000)).encode()
+            return self.request("/transfers", body)[0]
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            statuses = list(pool.map(transfer, ["parallel-1", "parallel-2"]))
+        self.assertEqual(sorted(statuses), [201, 400])
+        self.assertEqual(self.request("/accounts/1000123401")[1]["balance"], 98500)
+
+    def test_frontend_assets_are_served_and_source_files_are_private(self):
+        for path, content_type in [("/", "text/html"), ("/app.js", "text/javascript"),
+                                   ("/style.css", "text/css")]:
+            with self.subTest(path=path), urlopen(self.base + path, timeout=5) as response:
+                self.assertEqual(response.status, 200)
+                self.assertIn(content_type, response.headers["Content-Type"])
+                self.assertTrue(response.read())
+        self.assertEqual(self.request("/wallet.py")[0], 404)
