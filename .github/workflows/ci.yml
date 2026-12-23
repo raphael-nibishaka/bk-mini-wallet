@@ -1,0 +1,28 @@
+name: Wallet checks
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Run unit and HTTP integration tests
+        run: python -m unittest discover -s tests -v
+      - name: Build Docker image
+        run: docker build -t mini-wallet .
+      - name: Run tests inside container
+        run: docker run --rm mini-wallet python -m unittest discover -s tests -v
+      - name: Check container API and frontend
+        shell: bash
+        run: |
+          docker run -d --name wallet-demo -p 127.0.0.1:8000:8000 mini-wallet
+          trap 'docker logs wallet-demo; docker rm -f wallet-demo' EXIT
+          curl --retry 15 --retry-connrefused --retry-delay 1 --fail http://127.0.0.1:8000/accounts/1000123401
+          curl --fail http://127.0.0.1:8000/
