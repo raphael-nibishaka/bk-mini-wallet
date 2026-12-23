@@ -42,10 +42,70 @@ and rejections identified by transfer ID and one-based record number.
 python -m unittest discover -s tests -v
 ```
 
-Eight automated tests cover the fee threshold and floor rounding, sender-only
+Fourteen automated tests cover the fee threshold and floor rounding, sender-only
 fees, each required rejection rule, exact available funds, sequential updates,
 malformed records, the supplied dataset, conservation of money, JSON CLI output,
-and invalid JSON document handling.
+and invalid JSON document handling. HTTP tests also cover the API, concurrent
+transfers, and serving the frontend assets.
+
+## REST API and frontend
+
+```sh
+python server.py
+```
+
+Open http://127.0.0.1:8000 to see balances and send a transfer. The form validates
+required accounts, different sender/receiver, positive whole amounts, and funds
+including the displayed fee. Server validation remains authoritative if balances
+change after the page loads. Refresh reloads balances from the server.
+
+| Endpoint | Result |
+| --- | --- |
+| `GET /accounts` | All accounts in an `accounts` array |
+| `GET /accounts/{id}` | Account object, or 404 with a JSON error |
+| `POST /transfers` | 201 with ID, fee, and updated accounts; 400 for a rejected transfer |
+
+Example JSON request body for `POST /transfers` (use `Content-Type: application/json`):
+
+```json
+{"id":"demo-1","from_account":"1000123401","to_account":"1000123402","amount":20000}
+```
+
+The API returns JSON errors for malformed requests. A wrong content type returns
+415; transfer request bodies are limited to 16 KiB. The server uses the same
+wallet processor as the batch CLI. A lock protects validation and balance updates
+within this server process. Static serving permits only the three frontend assets.
+
+The server starts with the original account CSV and does not process the sample
+batch automatically. Balances persist in memory across requests and reset on
+restart. IDs identify records but are not idempotency keys; do not automatically
+retry a transfer after an uncertain network result. This is a local demonstration
+without authentication or durable storage; the standard-library HTTP server is
+not intended for public production hosting. Stop it with Ctrl+C.
+
+## Docker and GitHub Actions
+
+With Docker Desktop / Docker Engine running:
+
+```sh
+docker build -t mini-wallet .
+docker run --rm -p 127.0.0.1:8000:8000 mini-wallet
+```
+
+Open the same local URL. The image runs as an unprivileged user. To run its tests:
+
+```sh
+docker run --rm mini-wallet python -m unittest discover -s tests -v
+```
+
+`.github/workflows/ci.yml` runs on pushes, pull requests, and manual dispatch.
+It executes the test suite on Python 3.13, builds the image, runs tests inside it,
+and checks the running container's API and frontend. Push this repository to
+GitHub to execute the hosted workflow; no deployment or publishing is configured.
+
+Configuration references: [checkout](https://github.com/actions/checkout),
+[setup-python](https://github.com/actions/setup-python), and the
+[official Python image](https://hub.docker.com/_/python).
 
 ## Rules and assumptions
 
@@ -99,7 +159,8 @@ Final account balances plus fees equal the starting total of 2,225,500 RWF.
 `wallet.py` contains account loading, CSV/JSON transfer loading, the shared
 `process_transfers` function, and the command-line entry point. The processor
 validates everything before changing either balance. Tests live in
-`tests/test_wallet.py`; sample inputs live in `data/`.
+`tests/test_wallet.py`; sample inputs live in `data/`. `server.py` adds the HTTP
+adapter and serves `web/`. HTTP integration tests live in `tests/test_api.py`.
 
 ## With more time
 

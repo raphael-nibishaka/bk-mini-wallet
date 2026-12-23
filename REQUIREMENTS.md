@@ -10,16 +10,17 @@ Checked against all three pages of the supplied Software Engineer Exercise PDF.
 | Reject unknown accounts, nonpositive amounts, self-transfers, and insufficient funds including fees | Validation before any balance change in `process_transfers` | Rejection-rule tests check reasons and unchanged balances |
 | Sender-only 1% fee above 10,000 RWF, rounded down | `amount // 100 if amount > 10_000 else 0` | Boundary tests at 9,999, 10,000, 10,001, and 10,199 RWF |
 | Print every final balance, total fees, and rejections with reasons | CLI output in `main` | Ran the CLI against the supplied batch |
-| At least three automated tests | Eight test methods in `tests/test_wallet.py` | All eight pass |
+| At least three automated tests | Eight wallet tests plus six HTTP tests | All fourteen pass locally |
 | README with run instructions, assumptions, and improvements | `README.md` | All three topics documented |
 
 The CSV fixtures match the ten accounts and fifteen ordered transfers on page 3.
 The supplied batch accepts 8 transfers, rejects 7, and collects 5,147 RWF.
 Final balances plus collected fees equal the starting 2,225,500 RWF.
 
-## Part B: selected integration stretch task implemented
+## Part B: all four stretch tasks implemented
 
-The brief says to pick one stretch task. The selected task is integration:
+The brief requires one; all four are now implemented at the candidate's request.
+Integration:
 
 - Read transfers from JSON: `--format json --transfers data/transfers.json`.
 - Write results to JSON: `--output output/results.json`.
@@ -28,7 +29,22 @@ The brief says to pick one stretch task. The selected task is integration:
 
 CSV and JSON runs produce identical reports for equivalent inputs. The broken
 fixture produces the same balances and fees plus one additional rejection.
-The API, frontend/mobile, and DevOps options are unselected alternatives.
+
+- Backend: `server.py` exposes `GET /accounts/{id}` and `POST /transfers`, plus
+  `GET /accounts` for the frontend. HTTP tests check updates and rejected requests.
+- Frontend: `web/` displays balances, account selectors, a whole-RWF amount field,
+  fee preview, validation, and success/error messages. Browser verification
+  confirmed a successful transfer and same-account validation.
+- DevOps: `Dockerfile` builds an unprivileged Python image; `.dockerignore`
+  excludes local artifacts. `.github/workflows/ci.yml` runs tests, builds the
+  image, tests inside it, and smoke-checks the running container. Hosted execution
+  requires pushing the repository to GitHub.
+
+Local verification: all 14 Python tests passed and `node --check web/app.js`
+passed. The Docker build was attempted after starting Docker Desktop, but base
+image retrieval failed because Docker could not resolve
+`production.cloudfront.docker.com`. Container execution is therefore unverified
+locally. The GitHub Actions workflow has not yet run on a hosted repository.
 
 ## Submission and candidate responsibilities
 
