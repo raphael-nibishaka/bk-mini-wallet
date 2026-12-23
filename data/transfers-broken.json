@@ -1,0 +1,97 @@
+[
+  {
+    "id": "T01",
+    "from_account": "1000123401",
+    "to_account": "1000123402",
+    "amount": 20000
+  },
+  {
+    "id": "BROKEN",
+    "from_account": "1000123401",
+    "amount": "invalid"
+  },
+  {
+    "id": "T02",
+    "from_account": "1000123402",
+    "to_account": "1000123405",
+    "amount": 10000
+  },
+  {
+    "id": "T03",
+    "from_account": "1000123405",
+    "to_account": "1000123408",
+    "amount": 15000
+  },
+  {
+    "id": "T04",
+    "from_account": "1000123403",
+    "to_account": "1000123499",
+    "amount": 50000
+  },
+  {
+    "id": "T05",
+    "from_account": "1000123404",
+    "to_account": "1000123404",
+    "amount": 5000
+  },
+  {
+    "id": "T06",
+    "from_account": "1000123406",
+    "to_account": "1000123409",
+    "amount": 0
+  },
+  {
+    "id": "T07",
+    "from_account": "1000123407",
+    "to_account": "1000123410",
+    "amount": -2000
+  },
+  {
+    "id": "T08",
+    "from_account": "1000123409",
+    "to_account": "1000123406",
+    "amount": 45000
+  },
+  {
+    "id": "T09",
+    "from_account": "1000123409",
+    "to_account": "1000123406",
+    "amount": 45500
+  },
+  {
+    "id": "T10",
+    "from_account": "1000123403",
+    "to_account": "1000123407",
+    "amount": 300000
+  },
+  {
+    "id": "T11",
+    "from_account": "1000123410",
+    "to_account": "1000123408",
+    "amount": 10000
+  },
+  {
+    "id": "T12",
+    "from_account": "1000123408",
+    "to_account": "1000123402",
+    "amount": 5000
+  },
+  {
+    "id": "T13",
+    "from_account": "1000123406",
+    "to_account": "1000123401",
+    "amount": 29700
+  },
+  {
+    "id": "T14",
+    "from_account": "1000123407",
+    "to_account": "1000123404",
+    "amount": 120000
+  },
+  {
+    "id": "T15",
+    "from_account": "1000123402",
+    "to_account": "1000123403",
+    "amount": 30000
+  }
+]
