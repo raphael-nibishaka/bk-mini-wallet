@@ -60,11 +60,10 @@ script. The GitHub Actions workflow has not yet run on a hosted repository.
 
 - Local Git history contains separate implementation, test, fixture, and
   documentation commits, followed by this verification checklist.
-- A source ZIP is generated at `output/mini-wallet-submission.zip`. This ZIP
-  contains committed source, fixtures, tests, and documentation; Git history
-  remains in the local repository. Share a hosted repository if reviewers need
-  to inspect the history directly.
-- Sending the ZIP or repository link to HR by the communicated deadline remains
+- Submission will use a hosted Git repository with source, fixtures, tests,
+  documentation, and commit history. Generated reports, ZIPs, and Python caches
+  are excluded from Git and have been removed from the workspace.
+- Sending the repository link to HR by the communicated deadline remains
   the candidate's responsibility. Nothing has been sent or published.
 - The brief permits AI tools and requires the candidate to explain every line.
   The README discloses AI assistance. Review the code and practise running it,
