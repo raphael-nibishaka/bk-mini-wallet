@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams } from 'expo-router';
@@ -8,9 +8,13 @@ import { Brand, Button, colors, styles as s } from '../ui';
 import { apiRequest, feeFor, money, validateTransfer } from '../wallet';
 
 export default function Transfer() {
-  const { accounts, setAccounts, url } = useWallet();
   const params = useLocalSearchParams<{from?: string}>();
-  const [from, setFrom] = useState('');
+  return <TransferForm key={params.from || 'default'} initialFrom={params.from || ''} />;
+}
+
+function TransferForm({ initialFrom }: { initialFrom: string }) {
+  const { accounts, setAccounts, url } = useWallet();
+  const [from, setFrom] = useState(initialFrom);
   const [to, setTo] = useState('');
   const [amount, setAmount] = useState('');
   const [picker, setPicker] = useState<'from' | 'to' | null>(null);
@@ -22,7 +26,6 @@ export default function Transfer() {
   const receiver = accounts.find(a => a.account_number === to);
   const value = Number(amount);
   const fee = Number.isSafeInteger(value) && value > 0 ? feeFor(value) : 0;
-  useEffect(() => { if (params.from) setFrom(params.from); }, [params.from]);
   function review() {
     const error = validateTransfer(sender, to, amount);
     setSuccess(false); setMessage(error);

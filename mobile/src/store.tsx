@@ -14,7 +14,7 @@ const WalletContext = createContext<State | null>(null);
 export function WalletProvider({ children }: { children: React.ReactNode }) {
   const [accounts, setAccounts] = useState<Account[]>([]);
   const [url, setUrl] = useState(defaultUrl);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const load = useCallback(async (base: string) => {
     setLoading(true); setError('');
@@ -27,7 +27,15 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
     } finally { setLoading(false); }
   }, []);
   const refresh = useCallback(() => load(url), [load, url]);
-  useEffect(() => { load(defaultUrl).catch(() => {}); }, [load]);
+  useEffect(() => {
+    let active = true;
+    apiRequest(defaultUrl, '/accounts').then(data => {
+      if (active) setAccounts(data.accounts);
+    }).catch(error => {
+      if (active) setError(error instanceof Error ? error.message : 'Could not connect.');
+    }).finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, []);
   return <WalletContext.Provider value={{ accounts, setAccounts, url, connect: load, refresh, loading, error }}>
     {children}
   </WalletContext.Provider>;
