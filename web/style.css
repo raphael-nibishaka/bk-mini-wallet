@@ -1,4 +1,6 @@
-:root { font-family: system-ui, sans-serif; color: #18324a; background: #f2f6f9; }
+:root { font-family: system-ui, sans-serif; color: #102a56; background: #f3f6fc; }
+.brand-logo { width: 210px; height: 88px; object-fit: contain; object-position: left center; }
+header { border-bottom: 3px solid #f2b040; padding-bottom: 20px; }
 * { box-sizing: border-box; }
 body { margin: 0; }
 main { max-width: 1200px; margin: auto; padding: 48px 24px; }
@@ -16,7 +18,7 @@ th { color: #546779; font-size: .75rem; }
 th:last-child, td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 label { display: block; margin: 20px 0 8px; font-weight: 600; font-size: .9rem; }
 input, select { width: 100%; padding: 12px; border: 1px solid #a9bbc8; border-radius: 8px; background: white; font: inherit; }
-button { padding: 12px 18px; border: 0; border-radius: 8px; background: #086b9b; color: white; font: inherit; font-weight: 600; cursor: pointer; }
+button { padding: 12px 18px; border: 0; border-radius: 8px; background: #196ecc; color: white; font: inherit; font-weight: 600; cursor: pointer; }
 button:disabled { opacity: .55; cursor: wait; }
 button:hover:enabled { background: #07517a; }
 :focus-visible { outline: 3px solid #e6a92e; outline-offset: 3px; }

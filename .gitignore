@@ -2,3 +2,8 @@ __pycache__/
 *.py[cod]
 .venv/
 output/
+node_modules/
+.expo/
+dist/
+.env
+.env.local

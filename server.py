@@ -40,11 +40,12 @@ def create_server(host="127.0.0.1", port=8000, accounts_path=None):
                     account = accounts.get(path.removeprefix("/accounts/"))
                     payload = vars(account).copy() if account else None
                 self.respond(200, payload) if payload else self.respond(404, {"error": "account not found"})
-            elif path in ("/", "/app.js", "/style.css"):
+            elif path in ("/", "/app.js", "/style.css", "/bk-logo.svg"):
                 filename, content_type = {
                     "/": ("index.html", "text/html; charset=utf-8"),
                     "/app.js": ("app.js", "text/javascript; charset=utf-8"),
                     "/style.css": ("style.css", "text/css; charset=utf-8"),
+                    "/bk-logo.svg": ("bk-logo.svg", "image/svg+xml"),
                 }[path]
                 self.send_body(200, (ROOT / "web" / filename).read_bytes(), content_type)
             else:
