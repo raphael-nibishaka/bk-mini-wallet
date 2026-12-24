@@ -10,7 +10,7 @@ Checked against all three pages of the supplied Software Engineer Exercise PDF.
 | Reject unknown accounts, nonpositive amounts, self-transfers, and insufficient funds including fees | Validation before any balance change in `process_transfers` | Rejection-rule tests check reasons and unchanged balances |
 | Sender-only 1% fee above 10,000 RWF, rounded down | `amount // 100 if amount > 10_000 else 0` | Boundary tests at 9,999, 10,000, 10,001, and 10,199 RWF |
 | Print every final balance, total fees, and rejections with reasons | CLI output in `main` | Ran the CLI against the supplied batch |
-| At least three automated tests | Eight wallet tests plus six HTTP tests | All fourteen pass locally |
+| At least three automated tests | Eight wallet tests plus seven HTTP tests | All fifteen pass locally and in Docker |
 | README with run instructions, assumptions, and improvements | `README.md` | All three topics documented |
 
 The CSV fixtures match the ten accounts and fifteen ordered transfers on page 3.
@@ -35,17 +35,22 @@ fixture produces the same balances and fees plus one additional rejection.
 - Frontend: `web/` displays balances, account selectors, a whole-RWF amount field,
   fee preview, validation, and success/error messages. Browser verification
   confirmed a successful transfer and same-account validation.
+- Mobile: `mobile/` contains a React Native / Expo client with BK branding,
+  account cards, transfer selection and review, validation, pull to refresh, and
+  API connection settings. Five mobile tests pass, as do TypeScript and lint.
+  Expo reports Expo Go compatibility. A physical-device run has not been verified:
+  no phone is attached and the Android emulator executable is unavailable.
 - DevOps: `Dockerfile` builds an unprivileged Python image; `.dockerignore`
   excludes local artifacts. `.github/workflows/ci.yml` runs tests, builds the
   image, tests inside it, and smoke-checks the running container. Hosted execution
   requires pushing the repository to GitHub.
 
-Local verification: all 14 Python tests passed and `node --check web/app.js`
+Local verification: all 15 Python tests passed and `node --check web/app.js`
 passed. Docker verification is now complete:
 
 - `docker build --progress=plain -t mini-wallet .` succeeded.
 - `docker run --rm mini-wallet python -m unittest discover -s tests -v` passed
-  all 14 tests inside the Linux container.
+  all 15 tests inside the Linux container.
 - `python scripts/check_container.py mini-wallet` passed checks for frontend
   assets, API transfer success, fees, updated balances, rejected overspending
   without balance changes, and the non-root user. The temporary container was removed.

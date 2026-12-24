@@ -42,13 +42,17 @@ and rejections identified by transfer ID and one-based record number.
 python -m unittest discover -s tests -v
 ```
 
-Fourteen automated tests cover the fee threshold and floor rounding, sender-only
+Fifteen automated tests cover the fee threshold and floor rounding, sender-only
 fees, each required rejection rule, exact available funds, sequential updates,
 malformed records, the supplied dataset, conservation of money, JSON CLI output,
 and invalid JSON document handling. HTTP tests also cover the API, concurrent
-transfers, and serving the frontend assets.
+transfers, serving the frontend assets, and limiting Expo preview origins.
 
 ## REST API and frontend
+
+The primary mobile client is now a React Native / Expo application in `mobile/`.
+See [mobile setup and Expo Go instructions](mobile/README.md) for phone connection,
+screens, and checks. The browser frontend remains available below.
 
 ```sh
 python server.py
@@ -108,7 +112,7 @@ This starts a temporary container on a free loopback port, checks frontend asset
 a successful transfer and fee, updated balances, rejection without balance changes,
 and the non-root user, then removes the container even if a check fails.
 
-Local Docker verification passed: the image built, all 14 tests passed inside
+Local Docker verification passed: the image built, all 15 tests passed inside
 the container, and the running-container checks passed. The earlier base-image
 download failure was temporary DNS resolution of Docker's CDN; retrying the
 unchanged Dockerfile succeeded without network configuration changes. If it
