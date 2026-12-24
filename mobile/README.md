@@ -60,10 +60,18 @@ not automatically retried after a network error; refresh balances before retryin
 npm test
 npm run typecheck
 npm run lint
+npm run export
 ```
 
 The five mobile tests cover amount validation, fee boundaries, available funds,
 and API request/error handling. The backend has its own integration tests.
+
+Verified locally: all five mobile tests, TypeScript, ESLint, and exports for
+Android, iOS, and web pass. Expo reports Expo Go compatibility. This verifies
+bundling, not an installed native build. No physical phone was connected; the
+Android smoke check could not run because the emulator executable is missing.
+Automatic approval review also blocked starting a separate browser-preview
+development server, so mobile screen interaction remains to be checked on a phone.
 
 ## Branding
 
