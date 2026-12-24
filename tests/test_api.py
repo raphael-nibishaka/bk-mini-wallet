@@ -73,9 +73,21 @@ class APITests(unittest.TestCase):
 
     def test_frontend_assets_are_served_and_source_files_are_private(self):
         for path, content_type in [("/", "text/html"), ("/app.js", "text/javascript"),
-                                   ("/style.css", "text/css")]:
+                                   ("/style.css", "text/css"), ("/bk-logo.svg", "image/svg+xml")]:
             with self.subTest(path=path), urlopen(self.base + path, timeout=5) as response:
                 self.assertEqual(response.status, 200)
                 self.assertIn(content_type, response.headers["Content-Type"])
                 self.assertTrue(response.read())
         self.assertEqual(self.request("/wallet.py")[0], 404)
+
+    def test_expo_web_preview_cors_is_limited_to_local_development(self):
+        request = Request(self.base + '/transfers', method='OPTIONS',
+                          headers={'Origin': 'http://localhost:8081'})
+        with urlopen(request, timeout=5) as response:
+            self.assertEqual(response.status, 204)
+            self.assertEqual(response.headers['Access-Control-Allow-Origin'], 'http://localhost:8081')
+        request = Request(self.base + '/transfers', method='OPTIONS',
+                          headers={'Origin': 'https://unrelated.example'})
+        with self.assertRaises(HTTPError) as rejected:
+            urlopen(request, timeout=5)
+        self.assertEqual(rejected.exception.code, 403)

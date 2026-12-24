@@ -26,8 +26,24 @@ def create_server(host="127.0.0.1", port=8000, accounts_path=None):
             self.send_header("Content-Length", str(len(body)))
             self.send_header("Cache-Control", "no-store")
             self.send_header("X-Content-Type-Options", "nosniff")
+            # Expo's local web preview uses another port; native apps do not use CORS.
+            if self.headers.get("Origin") in ("http://localhost:8081", "http://127.0.0.1:8081"):
+                self.send_header("Access-Control-Allow-Origin", self.headers["Origin"])
+                self.send_header("Vary", "Origin")
             self.end_headers()
             self.wfile.write(body)
+
+        def do_OPTIONS(self):
+            if self.headers.get("Origin") not in ("http://localhost:8081", "http://127.0.0.1:8081"):
+                self.respond(403, {"error": "origin not allowed"})
+                return
+            self.send_response(204)
+            self.send_header("Access-Control-Allow-Origin", self.headers["Origin"])
+            self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+            self.send_header("Access-Control-Allow-Headers", "Content-Type")
+            self.send_header("Vary", "Origin")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
 
         def do_GET(self):
             path = urlsplit(self.path).path
