@@ -151,7 +151,8 @@ Example JSON request body for `POST /transfers` (use `Content-Type: application/
 The API returns JSON errors for malformed requests. A wrong content type returns
 415; transfer request bodies are limited to 16 KiB. The server uses the same
 wallet processor as the batch CLI. A lock protects validation and balance updates
-within this server process. Static serving permits only the three frontend assets.
+within this server process. Static serving permits only the page, script,
+stylesheet, and logo.
 
 The server starts with the original account CSV and does not process the sample
 batch automatically. Balances persist in memory across requests and reset on
