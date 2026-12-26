@@ -39,8 +39,10 @@ fixture produces the same balances and fees plus one additional rejection.
   account cards, transfer selection and review, validation, pull to refresh, and
   API connection settings. Five mobile tests pass, as do TypeScript and lint.
   Android, iOS, and web exports pass. Expo reports Expo Go compatibility.
-  A physical-device run has not been verified:
-  no phone is attached and the Android emulator executable is unavailable.
+  Physical Android testing in Expo Go passed: all ten balances loaded and two
+  Aline-to-Eric transfers (20,000 and 10,000 RWF) charged 200 and 0 RWF respectively.
+  Final balances of 219,800 and 110,000 RWF were verified through the API.
+  Screenshots are included in `docs/screenshots/`. Physical iOS testing remains unverified.
 - DevOps: `Dockerfile` builds an unprivileged Python image; `.dockerignore`
   excludes local artifacts. `.github/workflows/ci.yml` runs tests, builds the
   image, tests inside it, and smoke-checks the running container. Hosted execution

@@ -68,10 +68,23 @@ and API request/error handling. The backend has its own integration tests.
 
 Verified locally: all five mobile tests, TypeScript, ESLint, and exports for
 Android, iOS, and web pass. Expo reports Expo Go compatibility. This verifies
-bundling, not an installed native build. No physical phone was connected; the
-Android smoke check could not run because the emulator executable is missing.
-Automatic approval review also blocked starting a separate browser-preview
-development server, so mobile screen interaction remains to be checked on a phone.
+bundling, not a standalone installed native build. Physical Android testing in
+Expo Go also passed: all ten balances loaded, a 20,000 RWF transfer from Aline
+to Eric charged 200 RWF, and a subsequent 10,000 RWF transfer was free. Final
+balances were 219,800 RWF for Aline and 110,000 RWF for Eric, confirmed through
+the API. iOS execution on a physical device has not been tested.
+
+For Android over USB, enable USB debugging and authorize the computer, then run:
+
+```sh
+adb reverse tcp:8000 tcp:8000
+adb reverse tcp:8082 tcp:8082
+npx expo start --go --localhost --port 8082 --max-workers 1
+```
+
+Open `exp://127.0.0.1:8082` in Expo Go and set the Connection tab to
+`http://127.0.0.1:8000`. Keep USB connected. Repeat `adb reverse` after reconnecting
+the phone or restarting ADB. Port 8082 was used because 8081 was occupied locally.
 
 ## Branding
 

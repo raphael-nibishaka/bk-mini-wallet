@@ -1,9 +1,82 @@
-# Mini Wallet
+# BK Mini Wallet
 
-A small Python batch processor for the Bank of Kigali internship exercise.
-It loads accounts, processes transfers in file order, and prints balances,
-fees, and rejected transfers with reasons. Uses Python 3.10+ and the standard
-library only; no package installation is required.
+<img src="web/bk-logo.svg" alt="Bank of Kigali" width="280">
+
+### Everyday transfers. Clear rules. One shared wallet engine.
+
+A React Native mobile app and Python wallet service built for the Bank of Kigali
+Software Engineer Assessment. Browse account balances, review a transfer and its
+fee, then confirm the payment from your phone. The same business rules power the
+mobile API, browser frontend, and CSV/JSON batch processor.
+
+**React Native · Expo · TypeScript · Python · REST · Docker · GitHub Actions**
+
+[Get started](#get-started) · [Screenshots](#screenshots) · [Phone verification](#tested-on-a-physical-android-phone) · [Mobile setup](mobile/README.md) · [Requirements](REQUIREMENTS.md)
+
+## Screenshots
+
+Captured directly from the Android app running in Expo Go, using the assessment's
+sample accounts. Device fonts and the Expo development overlay reflect the test phone.
+
+<table>
+  <tr><th>Accounts at a glance</th><th>Transfer completed</th></tr>
+  <tr>
+    <td><img src="docs/screenshots/accounts.png" alt="Mobile account dashboard with balance summary and account cards" width="280"></td>
+    <td><img src="docs/screenshots/transfer-success.png" alt="Mobile transfer screen showing a successful transfer and its fee" width="280"></td>
+  </tr>
+</table>
+
+## What it includes
+
+| Area | Delivered |
+| --- | --- |
+| Mobile | Account cards, pull to refresh, account selection, fee preview, transfer review and confirmation |
+| Wallet rules | Sequential updates, whole-RWF arithmetic, sender-only fees, clear rejection reasons |
+| REST API | Account lookup, balance listing, transfers, concurrent-update protection within one process |
+| Integration | CSV and JSON inputs, JSON reports, recovery after a malformed record |
+| Delivery | Non-root Docker image, container verification script, Python and mobile CI checks |
+
+## Get started
+
+Start the backend from the repository root:
+
+```sh
+docker build -t mini-wallet .
+docker run --rm --name mini-wallet-demo -p 8000:8000 mini-wallet
+```
+
+In a second terminal, start the mobile app:
+
+```sh
+cd mobile
+npm ci
+npm start
+```
+
+Open the project in a compatible Expo Go app. On the same Wi-Fi, set the mobile
+Connection tab to `http://<your-computer-ip>:8000`. For Android over USB, follow
+the [tested USB setup](mobile/README.md#checks). The browser client is available
+at [localhost:8000](http://localhost:8000).
+
+The backend requires Python 3.10+ when run directly and has no third-party Python
+dependencies. Mobile development requires a supported Node.js LTS release.
+
+## Tested on a physical Android phone
+
+The app was tested in Expo Go against the Docker API over USB. All ten accounts
+loaded with an initial combined balance of **2,225,500 RWF**. Transfers were
+reviewed and confirmed through the phone UI; resulting balances were independently
+checked through the API.
+
+| Transfer | Amount | Fee | Aline after transfer | Eric after transfer |
+| --- | ---: | ---: | ---: | ---: |
+| Aline → Eric | 20,000 RWF | 200 RWF | 229,800 RWF | 100,000 RWF |
+| Aline → Eric | 10,000 RWF | 0 RWF | 219,800 RWF | 110,000 RWF |
+
+**Validation:** 15 backend tests pass locally and in Docker; five mobile tests,
+TypeScript, ESLint, and Android/iOS/web bundle exports pass. Physical iOS testing
+and standalone native builds have not been performed. Hosted CI runs after the
+repository is pushed to GitHub; no hosted run is claimed here.
 
 ## Run
 
@@ -113,14 +186,12 @@ a successful transfer and fee, updated balances, rejection without balance chang
 and the non-root user, then removes the container even if a check fails.
 
 Local Docker verification passed: the image built, all 15 tests passed inside
-the container, and the running-container checks passed. The earlier base-image
-download failure was temporary DNS resolution of Docker's CDN; retrying the
-unchanged Dockerfile succeeded without network configuration changes. If it
-recurs, check Docker Desktop's network/DNS access and retry the build.
+the container, and the running-container checks passed.
 
 `.github/workflows/ci.yml` runs on pushes, pull requests, and manual dispatch.
 It executes the test suite on Python 3.13, builds the image, runs tests inside it,
-and checks the running container's API and frontend. Push this repository to
+and checks the running container's API and frontend. A second job runs mobile
+tests, TypeScript, lint, and Android/iOS/web exports. Push this repository to
 GitHub to execute the hosted workflow; no deployment or publishing is configured.
 
 Configuration references: [checkout](https://github.com/actions/checkout),
@@ -188,9 +259,12 @@ I would add durable database transactions and concurrent balance protection,
 idempotency keys for retries, an audit trail, and streaming processing for large
 files. A production service would also need authentication and authorization.
 
-## Submission and preparation
+## Assessment scope and attribution
 
-Submit a repository link or ZIP as requested by HR. Review and understand every
-line before the walkthrough, and disclose AI assistance where asked. Be prepared
-to explain integer fee rounding, why T03 fails, and how later transfers depend
-on earlier balance updates. This implementation was built with AI assistance.
+This repository contains the core exercise and all four stretch tasks. It is an
+assessment prototype using sample accounts, not the official banking app.
+The implementation was built with AI assistance; the candidate is responsible
+for understanding and explaining the code during the walkthrough.
+
+The Bank of Kigali logo is sourced from [BK Group's website](https://bkgroup.rw/about).
+Brand assets belong to their owners; see [branding attribution](web/BRANDING.md).
