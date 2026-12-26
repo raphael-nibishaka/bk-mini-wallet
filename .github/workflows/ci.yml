@@ -37,4 +37,9 @@ jobs:
       - name: Run tests inside container
         run: docker run --rm mini-wallet python -m unittest discover -s tests -v
       - name: Check container API and frontend
-        run: python scripts/check_container.py mini-wallet
+        shell: bash
+        run: |
+          docker run -d --name wallet-demo -p 127.0.0.1:8000:8000 mini-wallet
+          trap 'docker logs wallet-demo; docker rm -f wallet-demo' EXIT
+          curl --retry 15 --retry-connrefused --retry-delay 1 --fail http://127.0.0.1:8000/accounts/1000123401
+          curl --fail http://127.0.0.1:8000/

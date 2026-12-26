@@ -34,7 +34,7 @@ sample accounts. Device fonts and the Expo development overlay reflect the test 
 | Wallet rules | Sequential updates, whole-RWF arithmetic, sender-only fees, clear rejection reasons |
 | REST API | Account lookup, balance listing, transfers, concurrent-update protection within one process |
 | Integration | CSV and JSON inputs, JSON reports, recovery after a malformed record |
-| Delivery | Non-root Docker image, container verification script, Python and mobile CI checks |
+| Delivery | Non-root Docker image, container HTTP checks, Python and mobile CI checks |
 
 ## Get started
 
@@ -175,16 +175,6 @@ Open the same local URL. The image runs as an unprivileged user. To run its test
 ```sh
 docker run --rm mini-wallet python -m unittest discover -s tests -v
 ```
-
-To verify the running container from the host:
-
-```sh
-python scripts/check_container.py mini-wallet
-```
-
-This starts a temporary container on a free loopback port, checks frontend assets,
-a successful transfer and fee, updated balances, rejection without balance changes,
-and the non-root user, then removes the container even if a check fails.
 
 Local Docker verification passed: the image built, all 15 tests passed inside
 the container, and the running-container checks passed.

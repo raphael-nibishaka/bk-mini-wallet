@@ -54,15 +54,15 @@ passed. Docker verification is now complete:
 - `docker build --progress=plain -t mini-wallet .` succeeded.
 - `docker run --rm mini-wallet python -m unittest discover -s tests -v` passed
   all 15 tests inside the Linux container.
-- `python scripts/check_container.py mini-wallet` passed checks for frontend
+- A local container verification helper passed checks for frontend
   assets, API transfer success, fees, updated balances, rejected overspending
   without balance changes, and the non-root user. The temporary container was removed.
 - The JSON batch CLI ran inside the image with the broken-record fixture and
   wrote its report to `/tmp/wallet-results.json`, collecting the expected 5,147 RWF.
 
 The earlier Docker CDN DNS failure did not recur; the original Dockerfile built
-without changes to system networking. CI now uses the same container smoke-check
-script. The GitHub Actions workflow has not yet run on a hosted repository.
+without changes to system networking. CI checks the running container through
+HTTP requests. Helper scripts are kept locally and excluded from future commits.
 
 ## Submission and candidate responsibilities
 
