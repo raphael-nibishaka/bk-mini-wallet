@@ -5,7 +5,6 @@ output/
 node_modules/
 .expo/
 dist/
-.env
-.env.local
 /scripts/
 /INTERVIEW.md
+config.bat

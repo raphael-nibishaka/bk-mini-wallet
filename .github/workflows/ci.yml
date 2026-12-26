@@ -41,5 +41,7 @@ jobs:
         run: |
           docker run -d --name wallet-demo -p 127.0.0.1:8000:8000 mini-wallet
           trap 'docker logs wallet-demo; docker rm -f wallet-demo' EXIT
-          curl --retry 15 --retry-connrefused --retry-delay 1 --fail http://127.0.0.1:8000/accounts/1000123401
-          curl --fail http://127.0.0.1:8000/
+          # Docker can accept a connection before Python starts listening,
+          # producing a reset rather than a refused connection. Retry both.
+          curl --retry 15 --retry-all-errors --retry-delay 1 --retry-max-time 30 --max-time 5 --fail http://127.0.0.1:8000/accounts/1000123401
+          curl --retry 3 --retry-all-errors --retry-delay 1 --max-time 5 --fail http://127.0.0.1:8000/
